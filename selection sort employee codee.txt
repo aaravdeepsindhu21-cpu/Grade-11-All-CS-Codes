@@ -1,0 +1,62 @@
+import java.util.*;
+public class Employee
+{
+    String name[];
+    int sa1[];
+    int n;
+    Employee(int nn){
+        n=nn;
+        name=new String [n];
+        sa1=new int [n];
+    }
+
+    void input(){
+        Scanner sc=new Scanner(System.in);
+        for(int i=0;i<n;i++){
+            System.out.println("Enter name of employee"+" "+i);
+            name[i]=sc.next();
+            System.out.println("Enter Salary");
+            sa1[i]=sc.nextInt();
+        }
+    }
+
+    void sort(){
+        int i,j,small,pos,temp1;
+        String temp2;
+        for (i=0; i < n-1; i++) {
+            small = sa1[i];
+            pos = i;
+            for (j=i+1;j<n;j++) {
+                if (sa1[j] < small) {
+                    small = sa1[j];
+                    pos = j;
+                }   
+
+                temp1 = sa1[i];
+                sa1[i] = sa1[pos];
+                sa1[pos] = temp1;
+                temp2=name[i];
+                name[i]=name[pos];
+                name[pos]=temp2;
+               
+
+            }
+        }
+    }
+
+    void display(){
+        for(int i=0;i<n;i++){
+            System.out.println("Name:"+" "+name[i]+"Salary:"+" "+sa1[i]);
+        }
+    }
+
+    public static void main(String []args){
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter Size:");
+        int n=sc.nextInt();
+        Employee obj=new Employee(n);
+        obj.input();
+        obj.sort();
+        obj.display();
+    }
+}
