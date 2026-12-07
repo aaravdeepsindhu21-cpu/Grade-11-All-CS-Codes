@@ -1,0 +1,59 @@
+import java.util.*;
+
+public class SumRowCol {
+    int mat[][];
+    int m; 
+    int n; 
+
+    SumRowCol(int mm, int nn) {
+        m=mm;
+        n=nn;
+        mat=new int[m][n];
+    }
+
+    void input() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter matrix elements:");
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                mat[i][j] = sc.nextInt();
+            }
+        }
+    }
+
+    void sumRows() {
+        System.out.println("\nMatrix with Row Sums:");
+        for (int i=0;i<m;i++) {
+            int sum = 0; 
+            for (int j=0;j<n;j++) {
+                sum += mat[i][j];
+                System.out.print(mat[i][j] + "\t");
+            }
+            System.out.println("Sum: " + sum);
+        }
+    }
+
+    void sumColumns() {
+        System.out.println("\nColumn Sums:");
+        for (int j=0;j< n;j++) { 
+            int sum=0;
+            for (int i=0;i<m;i++) {
+                sum +=mat[i][j];
+            }
+            System.out.println("Column "+(j + 1)+"Sum:"+sum);
+        }
+    }
+
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter number of rows:");
+        int m = sc.nextInt();
+        System.out.println("Enter number of columns:");
+        int n = sc.nextInt();
+
+        SumRowCol obj = new SumRowCol(m, n);
+        obj.input();
+        obj.sumRows();
+        obj.sumColumns();
+    }
+}
