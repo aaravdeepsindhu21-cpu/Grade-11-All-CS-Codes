@@ -1,0 +1,85 @@
+import java.util.*;
+
+public class MatSumDiff {
+    int mat1[][];
+    int mat2[][];
+    int mat3[][];
+    int m; 
+    int n; 
+
+    MatSumDiff(int mm, int nn) {
+        m=mm;
+        n=nn;
+        mat1=new int[m][n];
+        mat2=new int[m][n];
+        mat3=new int[m][n];
+    }
+
+    void input() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter first matrix elements:");
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                mat1[i][j] = sc.nextInt();
+            }
+        }
+        System.out.println("Enter second matrix elements:");
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                mat2[i][j] = sc.nextInt();
+            }
+        }
+    }
+
+    void add(){
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                mat3[i][j]=mat1[i][j]+mat2[i][j];
+            }
+        }
+    }
+     void subtract(){
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                mat3[i][j]=mat1[i][j]-mat2[i][j];
+            }
+        }
+    }
+    void display(){
+         for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.println("Original matrices");
+                System.out.print(mat1[i][j]+" "+mat2[i][j]);
+                System.out.println();
+            }
+        }
+         for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.println("New matrices after adding");
+                add();
+                System.out.print(mat3[i][j]);
+                System.out.println();
+            }
+        }
+          for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.println("New matrices after subtracting");
+                subtract();
+                System.out.print(mat3[i][j]);
+                System.out.println();
+            }
+        }
+    }
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter number of rows:");
+        int m = sc.nextInt();
+        System.out.println("Enter number of columns:");
+        int n = sc.nextInt();
+
+        MatSumDiff obj = new MatSumDiff(m, n);
+        obj.input();
+        obj.display();
+    
+    }
+}
