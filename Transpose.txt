@@ -1,0 +1,63 @@
+import java.util.*;
+
+public class Transpose {
+    int mat[][];
+    int m; 
+    int n; 
+    int trans[][];
+    Transpose(int mm, int nn) {
+        m=mm;
+        n=nn;
+        mat=new int[m][n];
+        trans=new int[n][m];
+    }
+
+    void input() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter elements for the matrix:");
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                mat[i][j] = sc.nextInt();
+            }
+        }
+    }
+
+    void find(){
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                trans[j][i]=mat[i][j];
+            }
+        }
+    }
+
+    void display() {
+        System.out.println("Original Matrix:");
+        for (int i=0;i<m;i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.print(mat[i][j] + "\t");
+            }
+            System.out.println(); 
+        }
+
+        System.out.println("\nTranspose Matrix:");
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                System.out.print(trans[i][j] + "\t");
+            }
+            System.out.println(); 
+        }
+    }
+
+    public static void main(String args[]) {
+        Scanner sc  = new Scanner(System.in);
+        System.out.println("Enter number of rows:");
+        int m = sc.nextInt();
+        System.out.println("Enter number of columns:");
+        int n = sc.nextInt();
+
+        Transpose obj = new Transpose(m, n);
+        obj.input();
+        obj.find();
+        obj.display();
+    }
+}
