@@ -1,0 +1,76 @@
+
+import java.util.*;
+
+class UpperTriangle
+{
+    int mat[][];
+    int m;
+
+    UpperTriangle(int nn)
+    {
+        m = nn;
+        mat = new int[m][m];
+    }
+
+    void input()
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter matrix elements:");
+
+        for(int i = 0; i < m; i++)
+        {
+            for(int j = 0; j < m; j++)
+            {
+                mat[i][j] = sc.nextInt();
+            }
+        }
+    }
+
+    boolean isUpper()
+    {
+        for(int i = 1; i < m; i++)
+        {
+            for(int j = 0; j < i; j++)
+            {
+                if(mat[i][j] != 0)
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
+    void display()
+    {
+        System.out.println("Original Matrix:");
+
+        for(int i = 0; i < m; i++)
+        {
+            for(int j = 0; j < m; j++)
+            {
+                System.out.print(mat[i][j] + "\t");
+            }
+
+            System.out.println();
+        }
+
+        if(isUpper())
+            System.out.println("Upper Triangular Matrix");
+        else
+            System.out.println("Not an Upper Triangular Matrix.");
+    }
+
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter order of square matrix:");
+        int n = sc.nextInt();
+
+        UpperTriangle obj = new UpperTriangular(n);
+
+        obj.input();
+        obj.display();
+    }
+}
