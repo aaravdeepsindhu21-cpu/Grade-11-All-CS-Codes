@@ -1,0 +1,97 @@
+
+import java.util.*;
+
+class SortRowColumn
+{
+    int mat[][];
+    int m;
+
+    SortRowColumn(int nn)
+    {
+        m = nn;
+        mat = new int[m][m];
+    }
+
+    void input()
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter matrix elements:");
+
+        for(int i=0;i< m;i++)
+        {
+            for(int j=0;j<m;j++)
+            {
+                mat[i][j] = sc.nextInt();
+            }
+        }
+    }
+
+    void sortRows() {
+        for (int i = 0; i < m; i++) {
+            for (int j = 1; j < m; j++) {
+                int key = mat[i][j];
+                int k =j-1;
+
+                while (k >= 0 && mat[i][k] > key) {
+                    mat[i][k + 1] = mat[i][k];
+                    k--;
+                }
+                mat[i][k + 1] = key;
+            }
+        }
+        System.out.println("\nMatrix after sorting each row in ascending order:");
+        for(int i=0;i< m;i++)
+        {
+            for(int j=0;j<m;j++)
+            {
+                System.out.print(mat[i][j]+"\t");
+            }
+            System.out.println();
+        }
+
+    }
+
+    void sortCols() {
+        int temp=0;
+        for (int j=0;j<m;j++) {
+            for (int i=0;i<m-1;i++) {
+                int max = i;
+
+                for (int k=i+1;k<m;k++) {
+                    if (mat[k][j] > mat[max][j]) {
+                        max= k;
+                    }
+                }
+                temp=mat[max][j];
+                mat[max][j] = mat[i][j];
+                mat[i][j] = temp;
+                
+            }
+        }
+        System.out.println("\nMatrix after sorting each column in descending order:");
+        for(int i=0;i< m;i++)
+        {
+            for(int j=0;j<m;j++)
+            {
+                System.out.print(mat[i][j]+"\t");
+            }
+            System.out.println();
+        }
+
+    }
+
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter order of square matrix:");
+        int n = sc.nextInt();
+
+        SortRowColumn obj = new SortRowColumn(n);
+
+        obj.input();
+        obj.sortRows();
+        obj.sortCols();
+    }
+}
